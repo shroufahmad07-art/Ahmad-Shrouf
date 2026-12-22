@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMIX AR</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b18;color:white;
+ font-family:Arial;text-align:center;
+}
+header{padding:25px;color:#39eaff;font-size:30px;font-weight:bold}
+main{padding:20px}
+.panel{
+ background:#151d32;border:1px solid #30466b;
+ border-radius:18px;padding:22px;margin:15px auto;
+ max-width:420px;
+}
+button{
+ background:#08bce8;color:#00121c;
+ border:0;border-radius:12px;
+ padding:15px 25px;font-size:17px;
+ font-weight:bold;margin:8px;
+}
+#status{color:#66ffbc;margin-top:15px}
+</style>
+</head>
+<body>
+<header>LUMIX AR</header>
+<main>
+<div class="panel">
+<h2>مرحباً بك في LUMIX AR</h2>
+<p>تجربة الواقع المعزز بمنظور الشخص الأول</p>
+<button onclick="startCamera()">تشغيل الكاميرا</button>
+<p id="status">اللعبة جاهزة للبدء</p>
+<video id="camera" autoplay playsinline
+style="width:100%;border-radius:12px;display:none"></video>
+</div>
+</main>
+<script>
+async function startCamera(){
+ try{
+ const stream=await navigator.mediaDevices.getUserMedia({
+ video:{facingMode:"environment"},
+ audio:false
+ });
+ const video=document.getElementById("camera");
+ video.srcObject=stream;
+ video.style.display="block";
+ document.getElementById("status").textContent="الكاميرا تعمل!";
+ }catch(e){
+ document.getElementById("status").textContent=
+ "تعذر تشغيل الكاميرا. تحقق من الصلاحيات.";
+ }
+}
+</script>
+</body>
+</html>
